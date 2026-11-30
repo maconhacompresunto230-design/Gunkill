@@ -6,7 +6,7 @@ local LocalPlayer = Players.LocalPlayer
 local NEW_KILL_ID = "296102734"
 local KILL_ID = "89573810528287"
 
-local KILL_VOLUME = 2.25
+local KILL_VOLUME = 2
 
 local connections = {}
 
