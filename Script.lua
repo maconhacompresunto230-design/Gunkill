@@ -4,9 +4,9 @@ local Workspace = game:GetService("Workspace")
 local LocalPlayer = Players.LocalPlayer
 
 local NEW_KILL_ID = "296102734"
-local KILL_ID = "89573810528287"
+local GUN_KILL_ID = "89573810528287"
 
-local KILL_VOLUME = 1.70
+local GUN_KILL_VOLUME = 1.70
 
 local connections = {}
 
@@ -20,14 +20,14 @@ local function configureSound(sound)
         local name = sound.Name:lower()
 
         if id == NEW_KILL_ID then
-            sound.SoundId = "rbxassetid://" .. KILL_ID
+            sound.SoundId = "rbxassetid://" .. GUN_KILL_ID
         end
 
         if name:find("GunKill") then
             sound.Volume = 1.70
 
             if id == NEW_KILL_ID then
-                sound.SoundId = "rbxassetid://" .. KILL_ID
+                sound.SoundId = "rbxassetid://" .. GUN_KILL_ID
             end
         end
     end
