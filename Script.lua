@@ -6,7 +6,7 @@ local LocalPlayer = Players.LocalPlayer
 local NEW_KILL_ID = "296102734"
 local KILL_ID = "89573810528287"
 
-local KILL_VOLUME = 1.50
+local KILL_VOLUME = 1.70
 
 local connections = {}
 
@@ -24,7 +24,7 @@ local function configureSound(sound)
         end
 
         if name:find("GunKill") then
-            sound.Volume = KILL_VOLUME
+            sound.Volume = 1.70
 
             if id == NEW_KILL_ID then
                 sound.SoundId = "rbxassetid://" .. KILL_ID
@@ -44,7 +44,7 @@ local function configureSound(sound)
     sound:GetPropertyChangedSignal("Name"):Connect(updateSound)
     sound:GetPropertyChangedSignal("Volume"):Connect(function()
         if sound.Name:lower():find("GunKill") then
-            sound.Volume = KILL_VOLUME
+            sound.Volume = 1.70
         end
     end)
 end
