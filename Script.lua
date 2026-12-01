@@ -4,9 +4,9 @@ local Workspace = game:GetService("Workspace")
 local LocalPlayer = Players.LocalPlayer
 
 local NEW_KILL_ID = "296102734"
-local GUN_KILL_ID = "89573810528287"
+local NOW_KILL_ID = ""
 
-local GUN_KILL_VOLUME = 1.70
+local NOW_KILL_VOLUME = 1.70
 
 local connections = {}
 
@@ -19,15 +19,13 @@ local function configureSound(sound)
         local id = sound.SoundId:match("%d+") or ""
         local name = sound.Name:lower()
 
-        if id == NEW_KILL_ID then
-            sound.SoundId = "rbxassetid://" .. GUN_KILL_ID
-        end
+        if id == NOW_KILL_ID or name:find("GunKill") then
+            if id == NOW_KILL_ID then
+                sound.SoundId = "rbxassetid://" .. NOW_KILL_ID
+            end
 
-        if name:find("GunKill") then
-            sound.Volume = 1.70
-
-            if id == NEW_KILL_ID then
-                sound.SoundId = "rbxassetid://" .. GUN_KILL_ID
+            if id == NOW_KILL_ID then
+                sound.Volume = NOW_KILL_VOLUME
             end
         end
     end
@@ -42,11 +40,6 @@ local function configureSound(sound)
 
     sound:GetPropertyChangedSignal("SoundId"):Connect(updateSound)
     sound:GetPropertyChangedSignal("Name"):Connect(updateSound)
-    sound:GetPropertyChangedSignal("Volume"):Connect(function()
-        if sound.Name:lower():find("GunKill") then
-            sound.Volume = 1.70
-        end
-    end)
 end
 
 local function scan(container)
@@ -63,6 +56,7 @@ scan(LocalPlayer)
 
 LocalPlayer.CharacterAdded:Connect(function(character)
     scan(character)
+
     character.DescendantAdded:Connect(configureSound)
 end)
 
