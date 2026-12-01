@@ -4,7 +4,7 @@ local Workspace = game:GetService("Workspace")
 local LocalPlayer = Players.LocalPlayer
 
 local NEW_KILL_ID = "296102734"
-local NOW_KILL_ID = ""
+local NOW_KILL_ID = "89573810528287"
 
 local NOW_KILL_VOLUME = 1.70
 
