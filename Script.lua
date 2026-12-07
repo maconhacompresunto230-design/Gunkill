@@ -5,7 +5,7 @@ local LocalPlayer = Players.LocalPlayer
 
 local NOW_KILL_ID = "296102734"
 local NEW_SOUND_ID = "rbxassetid://89573810528287"
-local GUNKILL_VOLUME = 2
+local GUNKILL_VOLUME = 1.90
 
 local connections = {}
 
